@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}Analyze Traffic - NIDS{% endblock %}
+
+{% block content %}
+<section class="min-h-screen px-6 pt-32 pb-20">
+    <div class="max-w-4xl mx-auto">
+
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-6xl md:text-7xl font-black mb-4">Analyze Traffic</h1>
+            <p class="text-xl text-gray-400">Upload network traffic data to detect intrusions</p>
+        </div>
+
+        <!-- Upload Card -->
+        <div class="bg-white/5 rounded-3xl border border-white/10 p-12 mb-8">
+
+            <!-- Drag & Drop Zone -->
+            <div id="drop-zone"
+                 class="border-2 border-dashed border-white/20 rounded-2xl p-16 text-center hover:border-white/40 hover:bg-white/5 transition-all cursor-pointer">
+                <div id="upload-prompt">
+                    <svg class="w-20 h-20 mx-auto mb-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                    <p class="text-2xl font-semibold mb-2">Drop your file here</p>
+                    <p class="text-gray-400 mb-6">or click to browse</p>
+                    <p class="text-sm text-gray-500">Supported formats: CSV (Recommended), PCAP, PCAPNG</p>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading-state" class="hidden">
+                    <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-white mx-auto mb-4"></div>
+                    <p class="text-xl font-semibold">Analyzing traffic...</p>
+                    <p class="text-gray-400 mt-2" id="loading-message">Processing your file</p>
+                </div>
+            </div>
+
+            <input type="file" id="file-input" accept=".csv,.pcap,.pcapng" class="hidden">
+
+            <!-- File Info -->
+            <div id="file-info" class="hidden mt-6 p-4 bg-white/5 rounded-xl">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <div>
+                            <p class="font-medium" id="file-name">File selected</p>
+                            <p class="text-sm text-gray-400" id="file-size">0 KB</p>
+                        </div>
+                    </div>
+                    <button id="remove-file" class="text-red-400 hover:text-red-300">
+                        Remove
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upload Button -->
+            <button id="upload-btn"
+                    class="hidden w-full mt-6 px-8 py-4 bg-white text-black rounded-full font-semibold text-lg hover:bg-gray-200 hover:scale-105 transition-all">
+                Analyze File →
+            </button>
+        </div>
+
+        <!-- Results Container -->
+        <div id="results-container" class="hidden">
+            <!-- Results will be dynamically inserted here -->
+        </div>
+
+        <!-- Info Box -->
+        <div class="bg-blue-500/10 border border-blue-500/20 rounded-2xl p-6">
+            <h3 class="font-semibold mb-2 flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Using PCAP files?
+            </h3>
+            <p class="text-sm text-gray-400">
+                For best results, convert your PCAP files to CSV using
+                <a href="https://www.unb.ca/cic/research/applications.html" target="_blank" rel="noopener" class="text-blue-400 hover:text-blue-300 underline">CICFlowMeter</a>
+                before uploading. This ensures all 79 features match the model's training data.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}
